@@ -1,20 +1,20 @@
 # Mood Tracker
 
-> **A lightweight Progressive Web App (PWA) for logging daily moods, tracking physical symptoms, and building self-awareness through simple emotional journaling.**
+> **A lightweight web application for logging daily moods, tracking physical symptoms, and encouraging self-reflection.**
 
-Mood Tracker is a browser-based wellness application designed to help users record their daily emotions alongside physical symptoms such as stress, fatigue, headaches, nausea, and cramps. By combining mood logging with a calendar-based history, the app encourages users to reflect on their emotional wellbeing and recognize personal patterns over time.
+Mood Tracker is a simple browser-based application that helps users record their daily emotions alongside physical symptoms such as stress, fatigue, headaches, nausea, and cramps. By combining mood logging with a calendar-based history, the app makes it easy to reflect on emotional wellbeing and identify patterns over time.
 
-Built as a Progressive Web App, Mood Tracker provides a fast, installable experience that works directly from the browser while keeping the interface clean, responsive, and easy to use.
+Designed with simplicity and ease of use in mind, Mood Tracker allows users to quickly check in with themselves each day without unnecessary complexity.
 
 ---
 
 # Why Mood Tracker?
 
-Emotional wellbeing is closely connected to physical health and daily experiences. Mood Tracker provides a simple way to build the habit of checking in with yourself by allowing you to:
+Our emotions and physical wellbeing are often closely connected. Mood Tracker provides a simple way to build the habit of checking in with yourself by allowing you to:
 
 * Record your daily mood.
 * Track physical symptoms affecting your wellbeing.
-* View previous entries using a calendar.
+* Review previous entries using a calendar.
 * Build consistency through daily logging.
 * Reflect on emotional patterns over time.
 
@@ -24,11 +24,11 @@ Emotional wellbeing is closely connected to physical health and daily experience
 
 ## Daily Mood Logging
 
-Select your current mood and record how you're feeling throughout the day.
+Choose your current mood and save how you're feeling for the day.
 
 ## Symptom Tracking
 
-Log common physical symptoms including:
+Record common physical symptoms, including:
 
 * Headache
 * Fatigue
@@ -47,29 +47,24 @@ View a chronological log of recorded moods and symptoms to monitor changes over 
 
 ## Personalized Feedback
 
-Receive encouraging messages based on the mood selected to create a more engaging user experience.
+Receive encouraging messages based on the mood selected to make daily check-ins more engaging.
 
-## Progressive Web App
+## Responsive Design
 
-* Installable on supported devices
-* Fast loading
-* Responsive interface
-* Works directly in modern browsers
+The application is fully responsive and works across desktop, tablet, and mobile browsers.
 
 ---
 
 # User Experience
 
-Mood Tracker was designed with simplicity in mind.
+Mood Tracker was designed to make daily emotional check-ins quick and effortless.
 
-The application minimizes distractions by allowing users to quickly:
+The workflow is intentionally simple:
 
-1. Choose a mood.
-2. Select any symptoms.
-3. Save the entry.
-4. Review previous logs.
-
-This lightweight workflow encourages consistent daily use without overwhelming the user.
+1. Select your mood.
+2. Choose any symptoms you're experiencing.
+3. Save your entry.
+4. Review previous logs whenever you like.
 
 ---
 
@@ -84,9 +79,8 @@ This lightweight workflow encourages consistent daily use without overwhelming t
 ## Features
 
 * Interactive Calendar
-* Local data storage
+* Local Storage
 * Responsive Design
-* Progressive Web App (PWA)
 
 ## Deployment
 
@@ -102,8 +96,6 @@ MoodTracker
 ├── index.html
 ├── style.css
 ├── script.js
-├── manifest.json
-├── service-worker.js
 ├── assets/
 └── README.md
 ```
@@ -130,7 +122,7 @@ Run a local server:
 npx serve
 ```
 
-Open the application in your browser.
+Then open the application in your browser.
 
 ---
 
@@ -139,25 +131,24 @@ Open the application in your browser.
 Planned enhancements include:
 
 * Mood intensity tracking
-* Journal entries
-* Mood statistics and analytics
+* Personal journal entries
+* Mood analytics and statistics
 * Interactive charts
 * Dark mode
+* User accounts
 * Cloud synchronization
-* User authentication
 * Data export
-* Personalized mood insights
+* Mood insights and trends
 * Reminder notifications
 
 ---
 
 # About the Developer
 
-Mood Tracker was designed and developed by **Florence Ofuokwu (EloraPeter)** as part of a growing collection of web applications focused on solving everyday problems through thoughtful user experience and modern web technologies.
+Mood Tracker was designed and developed by **Florence Ofuokwu (EloraPeter)** as part of a growing portfolio of web applications focused on solving everyday problems through intuitive user experiences and modern web development.
 
-GitHub: https://github.com/EloraPeter
-
-Portfolio: https://elorapeter.github.io/My-Portfolio/
+* **GitHub:** https://github.com/EloraPeter
+* **Portfolio:** https://elorapeter.github.io/My-Portfolio/
 
 ---
 
