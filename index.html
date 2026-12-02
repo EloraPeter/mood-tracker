@@ -1,86 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <title>My Mood Tracker 🌸💖</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A gentle, private mood journal that keeps check-ins in your browser." />
+  <meta name="theme-color" content="#fff7fa" />
+  <title>Mood Tracker — a gentle daily check-in</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <h1>🌸 My Mood Tracker 💖</h1>
-  <main>
-    <div class="datentime">
-      <div id="calendar">
-        <div class="calendar-header">
-          <button id="prevMonthBtn">◄</button>
-          <h3 class="header">📅 Mood Calendar</h3>
-          <button id="nextMonthBtn">►</button>
+  <header class="page-header">
+    <p class="eyebrow">A little space for you</p>
+    <h1>🌸 Mood Tracker</h1>
+    <p class="intro">Check in with yourself, at your own pace. Every feeling belongs here.</p>
+  </header>
+
+  <main class="dashboard">
+    <section class="panel calendar-panel" id="calendar" aria-labelledby="calendarHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your month</p>
+          <h2 id="calendarHeading">Mood calendar</h2>
         </div>
-        <div class="calendar-days"></div>
+        <div class="calendar-controls" aria-label="Calendar navigation">
+          <button id="prevMonthBtn" class="icon-button" type="button" aria-label="Previous month">←</button>
+          <button id="nextMonthBtn" class="icon-button" type="button" aria-label="Next month">→</button>
+        </div>
       </div>
+      <p id="calendarMonth" class="month-label" aria-live="polite"></p>
+      <div id="calendarDays" class="calendar-grid" role="group" aria-label="Choose a day to view mood entries"></div>
+      <p class="calendar-legend"><span aria-hidden="true" class="legend-dot"></span> A check-in was saved</p>
+    </section>
 
-      <div id="log">
-        <h3>📝 Mood & Symptom Log</h3>
-        <ul id="moodLog"></ul>
+    <section class="panel journal-panel" id="log" aria-labelledby="logHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Look back gently</p>
+          <h2 id="logHeading">Your mood journal</h2>
+        </div>
+        <button id="exportLogBtn" class="text-button" type="button" disabled>Export</button>
       </div>
-    </div>
-    <div class="moodquest">
-      <select id="moodSelect">
-        <option value="">-- What's your mood like? --</option>
-        <option value="happy">😊 Happy</option>
-        <option value="tired">😴 Tired</option>
-        <option value="anxious">😰 Anxious</option>
-        <option value="hopeful">🌈 Hopeful</option>
-        <option value="moody">🌪 Moody</option>
-        <option value="calm">🌸 Calm</option>
-      </select>
+      <button id="showAllBtn" class="text-button show-all" type="button" hidden>Show all entries</button>
+      <p id="emptyLog" class="empty-state">Your check-ins will appear here. There is no right number of entries.</p>
+      <ul id="moodLog" class="entry-list" aria-live="polite"></ul>
+      <p class="privacy-note">🔒 Entries are saved in this browser only. They are not sent to an account or server.</p>
+    </section>
 
-      <div id="symptoms">
-        <h3>🌷 How's Your Body Feeling?</h3>
-        <label><input type="checkbox" name="symptom" value="headache" />
-          Headache</label>
-        <label><input type="checkbox" name="symptom" value="fatigue" />
-          Fatigue</label>
-        <label><input type="checkbox" name="symptom" value="nausea" />
-          Nausea</label>
-        <label><input type="checkbox" name="symptom" value="cramps" />
-          Cramps</label>
-        <label><input type="checkbox" name="symptom" value="stress" />
-          Stress</label>
-        <label><input type="checkbox" name="symptom" value="idk" /> I Don't
-          Know</label>
-          <label><input type="checkbox" name="symptom" value="nothing" />Nothing</label>
-      </div>
+    <section class="panel checkin-panel" aria-labelledby="checkinHeading">
+      <p class="eyebrow">Right now</p>
+      <h2 id="checkinHeading">How are you feeling?</h2>
+      <p class="section-copy">Pick the word that feels closest. You can skip anything you do not want to share.</p>
+      <form id="moodForm">
+        <label class="field-label" for="moodSelect">My mood</label>
+        <select id="moodSelect" name="mood" required>
+          <option value="">Choose a mood</option>
+          <option value="happy">😊 Happy</option>
+          <option value="tired">😴 Tired</option>
+          <option value="anxious">😰 Anxious</option>
+          <option value="hopeful">🌈 Hopeful</option>
+          <option value="moody">🌪 Moody</option>
+          <option value="calm">🌸 Calm</option>
+        </select>
 
-      <button id="logMoodBtn">Log Mood 🌟</button>
-    </div>
+        <fieldset id="symptoms">
+          <legend>Anything else you want to note?</legend>
+          <p class="field-hint">Optional body or energy notes. This journal does not interpret them.</p>
+          <div class="choice-grid">
+            <label><input type="checkbox" name="symptom" value="headache" /> Headache</label>
+            <label><input type="checkbox" name="symptom" value="fatigue" /> Fatigue</label>
+            <label><input type="checkbox" name="symptom" value="nausea" /> Nausea</label>
+            <label><input type="checkbox" name="symptom" value="cramps" /> Cramps</label>
+            <label><input type="checkbox" name="symptom" value="stress" /> Stress</label>
+            <label><input type="checkbox" name="symptom" value="nothing" /> Nothing in particular</label>
+          </div>
+        </fieldset>
+        <button class="primary-button" type="submit">Save check-in <span aria-hidden="true">✦</span></button>
+      </form>
+    </section>
 
-    <div id="message">
-      <p>Select how you feel, and I’ll whisper some love into your soul 💌</p>
-    </div>
+    <section id="message" class="message-panel" aria-live="polite" aria-atomic="true" tabindex="-1"></section>
   </main>
 
-  <audio autoplay loop src="soft-background-piano-285589.mp3">
-    Your browser does not support the audio element.
-  </audio>
-
-  <footer>
-    <p class="designer">
-      Made with ❤ by
-      <a href="https://github.com/EloraPeter?tab=repositories">Elora</a>
-    </p>
-    <p>
-      Music by
-      <a
-        href="https://pixabay.com/users/clavier-music-16027823/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=285589">Clavier
-        Clavier</a>
-      from
-      <a
-        href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=285589">Pixabay</a>
+  <footer class="page-footer">
+    <p>This is a personal reflection tool, not a medical record or diagnostic service. Your entries stay on this device.</p>
+    <audio controls preload="none" aria-label="Optional soft piano background music">
+      <source src="soft-background-piano-285589.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+    <p class="credits">Made with care by <a href="https://github.com/EloraPeter?tab=repositories">Elora</a> · Music by
+      <a href="https://pixabay.com/users/clavier-music-16027823/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=285589">Clavier Music</a> from
+      <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=285589">Pixabay</a>.
     </p>
   </footer>
 
+  <script src="journal-data.js"></script>
   <script src="script.js"></script>
 </body>
 
